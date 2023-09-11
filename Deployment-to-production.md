@@ -50,4 +50,4 @@ URL for diagram detection:
 `http://<url>:5000/run_detect`
 
 To send a list of manifest URL:
-`curl -X POST -F url_file=@[filename] http://<url>:5000/detect_all`
+`curl -X POST -H 'X-API-Key: <api-key>' -F url_file=@[filename] http://<url>:5000/detect_all`
