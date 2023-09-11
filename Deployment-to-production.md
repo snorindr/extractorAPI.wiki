@@ -43,8 +43,11 @@ Redis must be running on the GPU.
 
 # Updating the API after deployment
 To update the application after its deployment, modifications to the code can be made on the local computer and pushed on the [GitHub repository](https://github.com/jnorindr/extractorAPI). 
+
 Modifications must be made and pushed on any development branch and a pull request must be opened before merging with the ```main``` branch, used in production.
-From the extractorAPI repository on the GPU, the commits can be pulled from the main branch to **update the deployed application**. The service must be restarted after the pull.
+From the extractorAPI repository on the GPU, the commits can be pulled from the main branch to **update the deployed application**. 
+
+The service must be restarted after the pull with the `systemctl` commands.
 # Sending requests to the deployed API
 URL for diagram detection:
 `http://<url>:5000/run_detect`
