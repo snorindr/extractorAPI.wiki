@@ -10,7 +10,7 @@ To install Gunicorn:
 - `pip install gunicorn`
 - `gunicorn==20.1.0` added in `requirements.txt`
 
-Run with command `gunicorn -w 4 -b 0.0.0.0:5000 'app:app'`. The API runs on **port 5000** but we can choose a different port by modifying the command.
+Run with command `gunicorn -w 4 -b 0.0.0.0:5000 'run:app'`. The API runs on **port 5000** but we can choose a different port by modifying the command.
 The command was added to the **service script** for it to be automatically launched with Celery when starting the service.
 
 # GPU
@@ -28,11 +28,11 @@ cd <path-to-repository>/extractorAPI
 
 source <path-to-repository>/extractorAPI/venv/bin/activate
 
-celery -A app.celery worker -B -c 1 --loglevel=info &
+celery -A app.app.celery worker -B -c 1 --loglevel=info &
 
 sleep 5
 
-gunicorn -w 4 -b 0.0.0.0:5000 'app:app' &
+gunicorn -w 4 -b 0.0.0.0:5000 'run:app' &
 
 wait
 ```
